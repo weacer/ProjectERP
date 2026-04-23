@@ -123,7 +123,161 @@ const SidebarItem = ({ icon: Icon, label, children, active, expanded, onClick }:
   );
 };
 
+// --- 登录页面组件 ---
+const LoginPage = ({ onLogin }: { onLogin: () => void }) => {
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({ username: 'admin@projecterp.com', password: '••••••••' });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      onLogin();
+    }, 1200);
+  };
+
+  return (
+    <div className="min-h-screen bg-white flex items-center justify-center p-6 antialiased relative overflow-hidden">
+      {/* 动态背景装饰 - 柔和微光 */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-100/50 rounded-full blur-[120px] animate-pulse" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-indigo-50/60 rounded-full blur-[100px]" />
+        <div className="absolute top-[20%] right-[10%] w-[30%] h-[30%] bg-blue-50/40 rounded-full blur-[80px]" />
+        
+        {/* 微弱的网格线条 */}
+        <div className="absolute inset-0" style={{ 
+          backgroundImage: `radial-gradient(circle at 1px 1px, #e2e8f0 1px, transparent 0)`,
+          backgroundSize: '40px 40px',
+          opacity: 0.15 
+        }} />
+      </div>
+
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5 }}
+        className="max-w-[480px] w-full relative z-10"
+      >
+        {/* 顶部品牌背书 */}
+        <div className="flex flex-col items-center mb-10">
+          <div className="w-14 h-14 bg-white rounded-2xl shadow-xl shadow-blue-100/50 border border-slate-100 flex items-center justify-center mb-6 relative group overflow-hidden">
+             <div className="absolute inset-0 bg-blue-600 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+             <Layers className="text-blue-600 group-hover:text-white relative z-10 transition-colors" size={28} />
+          </div>
+          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">ProjectERP Enterprise</h1>
+          <p className="text-slate-400 text-[11px] mt-2 uppercase tracking-[0.3em] font-bold">数字化全经营流程管理平台</p>
+        </div>
+
+        <div className="bg-white/80 backdrop-blur-xl p-10 rounded-[2.5rem] border border-white shadow-[0_20px_50px_rgba(0,0,0,0.04)] relative">
+          {/* 卡片内发光 */}
+          <div className="absolute -top-10 -right-10 w-32 h-32 bg-blue-400/10 rounded-full blur-3xl" />
+          
+          <div className="mb-10">
+            <h2 className="text-xl font-bold text-slate-900 tracking-tight">欢迎回来</h2>
+            <p className="text-slate-500 text-xs mt-1">Please enter your credentials to access your dashboard.</p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-2">
+              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-1">账号 Email</label>
+              <div className="relative group">
+                <Users className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-blue-600 transition-colors" size={16} />
+                <input 
+                  type="email" 
+                  required
+                  value={formData.username}
+                  onChange={e => setFormData({ ...formData, username: e.target.value })}
+                  className="w-full pl-11 pr-4 py-3.5 bg-slate-50/50 border border-slate-100 rounded-2xl text-sm focus:bg-white focus:ring-4 focus:ring-blue-100/30 focus:border-blue-400/50 transition-all outline-none text-slate-600"
+                  placeholder="name@company.com"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex justify-between items-center px-1">
+                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">密码 Password</label>
+                <button type="button" className="text-[10px] font-bold text-blue-600 hover:text-blue-700 transition-colors tracking-tight">忘记密码?</button>
+              </div>
+              <div className="relative group">
+                <Settings className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-blue-600 transition-colors" size={16} />
+                <input 
+                  type="password" 
+                  required
+                  value={formData.password}
+                  onChange={e => setFormData({ ...formData, password: e.target.value })}
+                  className="w-full pl-11 pr-4 py-3.5 bg-slate-50/50 border border-slate-100 rounded-2xl text-sm focus:bg-white focus:ring-4 focus:ring-blue-100/30 focus:border-blue-400/50 transition-all outline-none text-slate-600"
+                  placeholder="••••••••"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between px-1">
+              <div className="flex items-center gap-2">
+                <div className="relative flex items-center h-5">
+                  <input id="remember" type="checkbox" className="w-4 h-4 text-blue-600 bg-slate-50 border-slate-200 rounded focus:ring-blue-500 focus:ring-2 transition-all cursor-pointer" />
+                </div>
+                <label htmlFor="remember" className="text-[11px] font-semibold text-slate-500 cursor-pointer select-none uppercase tracking-wider">保持登录</label>
+              </div>
+              <span className="text-[10px] text-slate-300 font-medium">Privacy Policy</span>
+            </div>
+
+            <button 
+              type="submit"
+              disabled={loading}
+              className="w-full bg-slate-900 text-white font-bold py-4 rounded-2xl text-sm shadow-xl shadow-slate-200 hover:bg-black hover:-translate-y-0.5 transition-all relative flex items-center justify-center active:translate-y-0 disabled:opacity-70 disabled:hover:translate-y-0"
+            >
+              <AnimatePresence mode="wait">
+                {loading ? (
+                  <motion.div 
+                    key="loading"
+                    initial={{ opacity: 0 }} 
+                    animate={{ opacity: 1 }} 
+                    exit={{ opacity: 0 }}
+                    className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"
+                  />
+                ) : (
+                  <motion.div 
+                    key="text"
+                    className="flex items-center gap-2"
+                    initial={{ opacity: 0, y: 10 }} 
+                    animate={{ opacity: 1, y: 0 }} 
+                  >
+                    <span>进入经营系统</span>
+                    <ArrowUpRight size={16} className="text-slate-400" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </button>
+          </form>
+
+          {/* 辅助区域 */}
+          <div className="mt-10 flex items-center gap-4">
+             <div className="flex-1 h-[1px] bg-slate-100" />
+             <span className="text-[9px] font-bold text-slate-300 uppercase tracking-[0.2em]">Partner Login</span>
+             <div className="flex-1 h-[1px] bg-slate-100" />
+          </div>
+          
+          <div className="mt-6 flex justify-center gap-10">
+             {['SSO', 'OAuth', 'LDAP'].map((item) => (
+               <button key={item} className="text-[10px] font-bold text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors">
+                 {item}
+               </button>
+             ))}
+          </div>
+        </div>
+
+        {/* 底部版权 */}
+        <p className="text-center mt-12 text-slate-300 text-[9px] font-bold uppercase tracking-[0.4em]">
+          Refined Business Engineering · Since 2026
+        </p>
+      </motion.div>
+    </div>
+  );
+};
+
 export default function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [activeMenu, setActiveMenu] = useState('dashboard');
   const [expandedMenus, setExpandedMenus] = useState<string[]>(['crm', 'projects']);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -133,6 +287,10 @@ export default function App() {
       prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]
     );
   };
+
+  if (!isLoggedIn) {
+    return <LoginPage onLogin={() => setIsLoggedIn(true)} />;
+  }
 
   return (
     <div className="flex h-screen bg-slate-50 text-slate-800 font-sans selection:bg-blue-100 antialiased">
