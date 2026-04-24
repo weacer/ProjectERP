@@ -171,7 +171,7 @@ const LoginPage = ({ onLogin }: { onLogin: () => void }) => {
             <div className="w-10 h-10 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center border border-white/30 shadow-lg">
                <Layers size={22} className="text-white" />
             </div>
-            <div className="font-bold text-xl tracking-tight text-white">ProjectX ERP</div>
+            <div className="font-bold text-xl tracking-tight text-white">LinkBIzPilot</div>
           </div>
 
           <div className="relative z-10 text-white space-y-4">
@@ -197,7 +197,7 @@ const LoginPage = ({ onLogin }: { onLogin: () => void }) => {
           </div>
 
           <div className="relative z-10 mt-auto text-white/50 text-[11px] font-bold tracking-widest flex justify-between items-center bg-black/5 p-4 rounded-xl backdrop-blur-sm">
-             <span>全国服务热线：400-138-258</span>
+             <span>技术支持热线：400-138-258</span>
              <Phone size={14} />
           </div>
         </div>
@@ -214,7 +214,7 @@ const LoginPage = ({ onLogin }: { onLogin: () => void }) => {
 
           <div className="mb-12">
             <h2 className="text-2xl font-bold text-slate-800">欢迎使用</h2>
-            <p className="text-blue-600 font-bold text-lg mt-1 tracking-tight">ProjectX 数字化 ERP 云平台</p>
+            <p className="text-blue-600 font-bold text-lg mt-1 tracking-tight">LinkBIzPilot 经营驾驶舱</p>
           </div>
 
           {/* 切换卡 (仿原图文字切换) */}
@@ -289,8 +289,6 @@ const LoginPage = ({ onLogin }: { onLogin: () => void }) => {
           <div className="mt-10 flex items-center justify-center gap-4 text-[11px] font-bold text-slate-400">
              <span className="hover:text-slate-800 cursor-pointer">中文简体</span>
              <span className="text-slate-200">|</span>
-             <span className="hover:text-slate-800 cursor-pointer">中文繁体</span>
-             <span className="text-slate-200">|</span>
              <span className="hover:text-slate-800 cursor-pointer">English</span>
           </div>
         </div>
@@ -299,7 +297,7 @@ const LoginPage = ({ onLogin }: { onLogin: () => void }) => {
       {/* 外部页脚 (仿原图底部说明) */}
       <div className="absolute bottom-6 text-center space-y-1 pointer-events-none">
         <p className="text-[11px] font-bold text-white/50 tracking-widest">
-           佛山市 ProjectX 数字化系统有限公司版权所有
+           佛山市 LinkBIzPilot 数字化系统有限公司版权所有
         </p>
         <p className="text-[10px] font-medium text-white/30">
            当前版本 V8 2026.04.23.16
@@ -324,7 +322,7 @@ const PortalDashboard = () => {
 
   const news = [
     { title: "关于发布 2025 年 Q2 项目考核标准的通知", date: "2025-04-20", isNew: true },
-    { title: "ProjectX ERP 系统 V2.5 经营大屏模块升级解读", date: "2025-04-18", isNew: false },
+    { title: "LinkBIzPilot ERP 系统 V2.5 经营大屏模块升级解读", date: "2025-04-18", isNew: false },
     { title: "公司正式启动与 XX 集团的年度战略合作协议", date: "2025-04-15", isNew: false },
     { title: "跨部门经营数据拉通及协同机制试运行通报", date: "2025-04-10", isNew: false },
     { title: "中广核智慧能源项目获评季度‘卓越经营奖’", date: "2025-04-05", isNew: true },
@@ -637,7 +635,7 @@ const PortalDashboard = () => {
               <div className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.5)]" />
               <span>ERP Services Online</span>
            </div>
-           <p>© 2025 ProjectX Enterprise Digital Governance Platform</p>
+           <p>© 2025 LinkBIzPilot Enterprise Digital Governance Platform</p>
         </div>
       </div>
     </div>
@@ -659,7 +657,7 @@ export default function App() {
         <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 shrink-0 relative z-30">
           <div className="flex items-center gap-4">
             <h1 className="text-lg font-black text-slate-900 tracking-tighter flex items-center transition-all hover:opacity-70 cursor-pointer">
-              ProjectX ERP <span className="ml-2 font-bold text-slate-400 uppercase tracking-widest text-[11px]">数字化经营管理门户 Portal</span>
+              LinkBIzPilot ERP <span className="ml-2 font-bold text-slate-400 uppercase tracking-widest text-[11px]">数字化经营管理门户 Portal</span>
             </h1>
           </div>
 
